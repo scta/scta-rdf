@@ -11,6 +11,7 @@
   xmlns:dcterms="http://purl.org/dc/terms/" 
   xmlns:dc="http://purl.org/dc/elements/1.1/"
   xmlns:ldp="http://www.w3.org/ns/ldp#"
+  xmlns:utils="http://utility/functions"
   version="2.0">
   
   <xsl:template name="structure_element_transcriptions">
@@ -43,10 +44,10 @@
               <xsl:when test="./@hash eq 'head' or not(./@hash)">
                 <xsl:choose>
                   <xsl:when test="$gitRepoStyle = 'toplevel'">
-                    <xsl:value-of select="concat($gitRepoBase, lower-case($cid), '/raw/master/', $fs, '/', $url, '#', $this-quote-id)"/>
+                    <xsl:value-of select="concat($gitRepoBase, utils:repoName($cid, $gitRepoBase), '/raw/master/', $fs, '/', $url, '#', $this-quote-id)"/>
                   </xsl:when>
                   <xsl:otherwise>
-                    <xsl:value-of select="concat($gitRepoBase, lower-case($fs), '/raw/master/', $url, '#', $this-quote-id)"/>
+                    <xsl:value-of select="concat($gitRepoBase, utils:repoName($fs, $gitRepoBase), '/raw/master/', $url, '#', $this-quote-id)"/>
                   </xsl:otherwise>	
                 </xsl:choose>
               </xsl:when>
