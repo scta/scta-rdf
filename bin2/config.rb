@@ -18,3 +18,11 @@ else
   #revert back to 9.6 because of this issue https://saxonica.plan.io/issues/4752
   #$saxoncommand="saxon"
 end
+
+# For tests: another data folder, another server
+if ENV["SCTA_RDF_BASE"]
+  $base = ENV["SCTA_RDF_BASE"]
+  $textfilesbase = "#{$base}/data/scta-texts/"
+end
+$xsl = File.expand_path("../xsl_stylesheets", __dir__)
+$fuseki_service = ENV.fetch("FUSEKI_SERVICE", "http://localhost:3030/ds")
