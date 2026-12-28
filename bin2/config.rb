@@ -11,7 +11,7 @@ else
   #$fuseki="/Users/jcwitt/Applications/fuseki/apache-jena-fuseki-3.14.0"
   $fuseki="/Users/jcwitt/Applications/fuseki/apache-jena-fuseki-4.9.0"
   #$fuseki_builds="/Users/jcwitt/Projects/scta/scta-builds"
-  $fuseki_builds="/Users/jcwitt/Projects/scta/scta-rdf-builds/fuseki-builds"
+  $fuseki_builds="/Users/jcwitt/Projects/scta/scta-rdf/fuseki-builds"
   $textfilesbase="/Users/jcwitt/Projects/scta/scta-rdf/data/scta-texts/"
   $shacommand="shasum"
   $saxoncommand="/Users/jcwitt/Projects/scta/scta-rdf/saxon9.6/bin/saxon"

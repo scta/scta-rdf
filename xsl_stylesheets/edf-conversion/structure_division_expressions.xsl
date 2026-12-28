@@ -170,6 +170,8 @@
           <xsl:with-param name="isPartOfStructureItemShortId" select="$fs"/>
           <xsl:with-param name="isPartOfShortId" select="$ParentId"/>
           <xsl:with-param name="ancestors" select="$div-ancestors"/>
+          <!-- TODO: inspect why $title variable is title of division container and not current div -->
+          <xsl:with-param name="title" select="./tei:head[1]"></xsl:with-param>
         </xsl:call-template>
         
         <sctap:level><xsl:value-of select="$div-level"/></sctap:level>
