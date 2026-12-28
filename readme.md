@@ -167,7 +167,11 @@ Instead try
 
 # Testing
 
-Improved testing is an open feature request
+The tests are in the repo `scta-rdf2`, which expects this one beside it: `tests/test_old_builder.py` (what the stylesheets
+produce) and `tests/test_old_loader.py` (loading, against a throwaway Fuseki).
+
+A run in which anything failed prints `FAILED ...` lines, lists them at the end, and exits with 1. What failed is not
+recorded in `logs/`, so the next run tries it again. `FUSEKI_TIMEOUT` sets how long an upload may take, in seconds.
 
 But rough snapshot testing can be accomplished as follows, by setting the `dryrun` param (param 3) to `true` and the `logging` to false (param 4)
 
