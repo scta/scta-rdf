@@ -10,5 +10,16 @@
     <xsl:param name="string2"/>
     <xsl:value-of select="compare(upper-case($string1),upper-case($string2))"/>
   </xsl:function>
-  
+
+  <!-- GitHub repository names preserve the case of the commentaryid, while
+       Bitbucket slugs (the legacy default gitRepoBase) are always lowercase.
+       Only lower-case the repo name for non-GitHub bases, so that
+       sctap:hasDocument URLs point at repositories that actually exist
+       on case-sensitive systems. See https://github.com/scta/scta-rdf/issues/52 -->
+  <xsl:function name="utils:repoName" as="xs:string">
+    <xsl:param name="name" as="xs:string"/>
+    <xsl:param name="gitRepoBase" as="xs:string"/>
+    <xsl:value-of select="if (contains($gitRepoBase, 'github.com')) then $name else lower-case($name)"/>
+  </xsl:function>
+
 </xsl:stylesheet>
